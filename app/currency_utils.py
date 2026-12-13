@@ -1,7 +1,7 @@
 import re
 
 
-_RUPEE_AMOUNT = re.compile(r"^(0|[1-9]\d*)\.(\d{2})$")
+_RUPEE_AMOUNT = re.compile(r"^(\d+)\.(\d{2})$")
 
 
 def parse_rupee_cents(value):
@@ -40,6 +40,10 @@ def as_money(value):
         return format_rupee_cents(cents)
     if isinstance(value, int):
         cents = value
+    elif isinstance(value, float):
+        if value < 0:
+            raise ValueError("amount")
+        cents = round(value * 100)
     else:
         raise ValueError("amount")
     return format_rupee_cents(cents)
